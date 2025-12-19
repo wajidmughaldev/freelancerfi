@@ -1,5 +1,5 @@
 @extends('layouts.dashboard')
-@section('title','Log Expense — FreelanceFi');
+@section('title','Log Expense — FreelanceFi')
 @section('dashboard-content')
 <!-- Main Content -->
 <div class="w-full max-w-[640px] mx-auto flex flex-col gap-8">

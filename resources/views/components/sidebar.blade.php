@@ -1,7 +1,6 @@
-@php $isActive = fn ($name) => $active === $name ? 'bg-[#F9F506] dark:bg-background-[#F9F506] shadow-sm ring-1 ring-border-light dark:ring-border-dark' : 'hover:bg-background-light dark:hover:bg-background-dark/50'; @endphp 
-<aside class="hidden fixed md:flex flex-col w-72 h-screen bg-surface-light dark:bg-surface-dark border-r border-border-light dark:border-border-dark flex-shrink-0 transition-colors duration-200">
-     {{-- <aside id="sidebar"
-    class="fixed inset-y-0 left-0 z-40 w-72 bg-surface-light dark:bg-surface-dark border-r border-border-light dark:border-border-dark transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out"> --}}
+@php $isActive = fn ($name) => $active === $name ? 'bg-[#F9F506] dark:bg-background-[#F9F506] shadow-sm ring-1 ring-border-light dark:ring-border-dark' : 'hover:bg-background-light dark:hover:bg-background-dark/50'; @endphp
+<aside id="sidebar" class="-translate-x-full fixed md:flex flex-col w-72 h-screen bg-surface-light dark:bg-surface-dark border-r border-border-light dark:border-border-dark flex-shrink-0 transition-colors duration-200 z-20 md:translate-x-0 bg-background-light dark:bg-background-dark">
+
     <div class="p-6"> <!-- Navigation -->
         <nav class="flex flex-col gap-2"> <!-- Dashboard --> <a href="{{ route('dashboard') }}"
                 class="flex items-center gap-3 px-4 py-3 rounded-full transition-colors {{ $isActive('dashboard') }}">
