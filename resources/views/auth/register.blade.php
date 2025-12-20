@@ -26,7 +26,8 @@
         </p>
       </div>
       <!-- register Form -->
-      <form class="w-full space-y-6">
+      <form action="{{route('register')}}" method="POST" class="w-full space-y-6">
+        @csrf
         <!-- Email Input -->
         <div class="space-y-2">
           <label
@@ -47,6 +48,7 @@
               id="email"
               placeholder="name@example.com"
               type="email"
+              name="email"
             />
           </div>
         </div>
@@ -64,6 +66,7 @@
               >Forgot?</a
             >
           </div>
+          
           <div class="relative">
             <div
               class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"
@@ -76,15 +79,44 @@
               class="block w-full h-14 pl-12 pr-4 rounded-xl border-none bg-white dark:bg-[#2e2d1a] ring-1 ring-[#e6e6db] dark:ring-[#454425] focus:ring-2 focus:ring-primary text-base placeholder-[#8c8b5f] dark:placeholder-[#666545] text-[#181811] dark:text-white transition-all shadow-sm"
               id="password"
               placeholder="••••••••"
-              type="password"
+              type="text"
+              name="password"
             />
           </div>
         </div>
+
+        {{-- Confirm Password --}}
+        <div class="space-y-2">
+          <div class="flex justify-between items-center pl-1 pr-1">
+            <label
+              class="block text-sm font-medium text-[#181811] dark:text-[#e6e6db]"
+              for="confirm_password"
+              >Confirm Password</label
+            >
+          </div>
+          <div class="relative">
+            <div
+              class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"
+            >
+              <span class="material-symbols-outlined text-[#8c8b5f] text-[20px]"
+                >lock</span
+              >
+            </div>
+            <input
+              class="block w-full h-14 pl-12 pr-4 rounded-xl border-none bg-white dark:bg-[#2e2d1a] ring-1 ring-[#e6e6db] dark:ring-[#454425] focus:ring-2 focus:ring-primary text-base placeholder-[#8c8b5f] dark:placeholder-[#666545] text-[#181811] dark:text-white transition-all shadow-sm"
+              id="confirm_password"
+              placeholder="••••••••"
+              type="text"
+              name="password_confirmation"
+            />
+          </div>
+        </div>
+
         <!-- Action Buttons -->
         <div class="pt-2">
           <button
             class="group relative w-full h-14 bg-primary hover:bg-[#eae605] active:scale-[0.98] transition-all rounded-full flex items-center justify-center shadow-md hover:shadow-lg"
-            type="button"
+            type="submit"
           >
             <span class="text-[#181811] text-base font-bold tracking-wide"
               >Create Account</span

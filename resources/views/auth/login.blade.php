@@ -100,7 +100,7 @@
           New to FreelanceFi?
           <a
             class="font-semibold text-[#181811] dark:text-white underline decoration-primary decoration-2 underline-offset-4 hover:text-primary transition-colors"
-            href="/register"
+            href="/register-page"
             >Create an account</a
           >
         </p>

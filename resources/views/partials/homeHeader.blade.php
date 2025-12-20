@@ -14,7 +14,7 @@
 <span class="truncate">Login</span>
 </button>
 </a>
-<a href="{{route('register')}}">
+<a href="{{route('register-page')}}">
 <button class="flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-9 px-4 bg-primary text-white text-sm font-bold hover:bg-blue-700 transition-colors shadow-sm">
 <span class="truncate">Get Started</span>
 </button>
