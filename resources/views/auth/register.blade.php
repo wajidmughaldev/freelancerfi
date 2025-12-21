@@ -47,10 +47,15 @@
               class="block w-full h-14 pl-12 pr-4 rounded-xl border-none bg-white dark:bg-[#2e2d1a] ring-1 ring-[#e6e6db] dark:ring-[#454425] focus:ring-2 focus:ring-primary text-base placeholder-[#8c8b5f] dark:placeholder-[#666545] text-[#181811] dark:text-white transition-all shadow-sm"
               id="email"
               placeholder="name@example.com"
-              type="email"
+              type="text"
               name="email"
+              value="{{old('email')}}"
             />
+          
           </div>
+            @if ($errors->has('email'))
+              <small class="text-red-500 inline-block mt-5">{{ $errors->first('email') }}</small>
+            @endif
         </div>
         <!-- Password Input -->
         <div class="space-y-2">
@@ -82,7 +87,10 @@
               type="text"
               name="password"
             />
-          </div>
+            @if ($errors->has('password'))
+              <small class="text-red-500 inline-block mt-5">{{$errors->first('password')}}</small>
+            @endif
+            </div>
         </div>
 
         {{-- Confirm Password --}}
@@ -109,6 +117,9 @@
               type="text"
               name="password_confirmation"
             />
+            @if ($errors->has('password_confirmation'))
+              <small class="text-red-500 inline-block mt-5">{{$errors->first('password_confirmation')}}</small>
+            @endif
           </div>
         </div>
 

@@ -29,8 +29,19 @@
 <span class="material-symbols-outlined" style="font-size: 20px;">notifications</span>
 </button>
 </div>
-<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-white dark:border-card-dark shadow-sm" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCPv7PZXFCg_V-J-o5vSL6h6QnqJS16vreyavsQ9IuADt0q76w69mnK3hat2-VneiVp4hvHcuQuIFlAhu4weVvyUBcEXPwhQMIgQ5vAz8Pib2a7Qye9Tffs9fSo-WJM-U5WTd4ok5aksYtIyRnUBZP_Nf1duLDxVTbXUpAtN7NNIRqEO3dqwybXuOf7JotONe97EVoOjkuRDXHZ_LWzQZ9A_QY-mLuA889ndRQbGiM3VS-VBYVIb8Qj3ffalbdkv2jcLmariA5VmQc");'>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-white dark:border-card-dark shadow-sm"
+     data-alt="User profile avatar showing a smiling person" 
+     style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCPv7PZXFCg_V-J-o5vSL6h6QnqJS16vreyavsQ9IuADt0q76w69mnK3hat2-VneiVp4hvHcuQuIFlAhu4weVvyUBcEXPwhQMIgQ5vAz8Pib2a7Qye9Tffs9fSo-WJM-U5WTd4ok5aksYtIyRnUBZP_Nf1duLDxVTbXUpAtN7NNIRqEO3dqwybXuOf7JotONe97EVoOjkuRDXHZ_LWzQZ9A_QY-mLuA889ndRQbGiM3VS-VBYVIb8Qj3ffalbdkv2jcLmariA5VmQc");'>
+
+            
+
 </div>
+<form method="POST" action="{{ route('logout') }}" class="m-0 p-0">
+                @csrf
+                <button type="submit"><span class="material-symbols-outlined">
+logout
+</span></button>
+            </form>
 </div>
 </div>
 </nav>

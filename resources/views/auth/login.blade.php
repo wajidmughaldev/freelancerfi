@@ -21,7 +21,8 @@
         </p>
       </div>
       <!-- Login Form -->
-      <form class="w-full space-y-6">
+      <form class="w-full space-y-6" method="post" action="{{route('login')}}">
+        @csrf
         <!-- Email Input -->
         <div class="space-y-2">
           <label
@@ -42,8 +43,12 @@
               id="email"
               placeholder="name@example.com"
               type="email"
+              name="email"
             />
           </div>
+          @if($errors->has('email'))
+            <small class="text-red-500 inline-block mt-5">{{ $errors->first('email') }}</small>
+          @endif
         </div>
         <!-- Password Input -->
         <div class="space-y-2">
@@ -72,14 +77,18 @@
               id="password"
               placeholder="••••••••"
               type="password"
+              name="password"
             />
           </div>
+          @if($errors->has('password'))
+            <small class="text-red-500 inline-block mt-5">{{ $errors->first('password') }}</small>
+          @endif
         </div>
         <!-- Action Buttons -->
         <div class="pt-2">
           <button
             class="group relative w-full h-14 bg-primary hover:bg-[#eae605] active:scale-[0.98] transition-all rounded-full flex items-center justify-center shadow-md hover:shadow-lg"
-            type="button"
+            type="submit"
           >
             <span class="text-[#181811] text-base font-bold tracking-wide"
               >Log in</span
@@ -100,7 +109,7 @@
           New to FreelanceFi?
           <a
             class="font-semibold text-[#181811] dark:text-white underline decoration-primary decoration-2 underline-offset-4 hover:text-primary transition-colors"
-            href="/register-page"
+            href="/register"
             >Create an account</a
           >
         </p>
