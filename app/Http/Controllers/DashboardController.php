@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Incomes;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
+    
+
     public function home()
     {
         return view('index');
@@ -25,7 +28,11 @@ class DashboardController extends Controller
     public function index()
     {
         $active = 'dashboard';
-        return view('dashboard.index', compact('active'));
+        $auth_id = auth()->id();
+        $incomes = Incomes::where('user_id', $auth_id)->get();
+        $expenses = Incomes::where('user_id', $auth_id)->get();
+        
+        return view('dashboard.index', compact('active', 'incomes', 'expenses'));
     }
 
     public function income()

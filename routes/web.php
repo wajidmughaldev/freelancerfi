@@ -2,7 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\IncomeController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ExpensesController;
 use App\Http\Middleware\Authenticate;
 /*
 |--------------------------------------------------------------------------
@@ -25,7 +27,9 @@ Route::post('register',[UserController::class, 'register'])->name('register.atte
 Route::middleware('auth')->group(function () {
     Route::get('dashboard',[DashboardController::class,'index'])->name('dashboard');
     Route::get('new-income', [DashboardController::class, 'income'])->name('new-income.index');
+    Route::post('new-income', [IncomeController::class, 'store'])->name('new-income.store');
     Route::get('log-expense', [DashboardController::class, 'expense'])->name('log-expenses.index');
+    Route::post('log-expense', [ExpensesController::class, 'store'])->name('log-expenses.store');
     Route::get('reports', [DashboardController::class, 'reports'])->name('reports.index');
     Route::get('settings', [DashboardController::class, 'settings'])->name('settings.index');
     Route::post('logout', [UserController::class, 'logout'])->name('logout');
